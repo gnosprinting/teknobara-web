@@ -2767,8 +2767,10 @@ $esc = static function (string $value): string {
                     target="_blank"
                     rel="noopener noreferrer"
                     class="contact-link"
+                    style="flex-direction: column; gap: 2px;"
                   >
-                    +62 822-1133-4545 <span class="contact-note">(WhatsApp)</span>
+                    <span class="contact-note">Narahubung Teknobara (WhatsApp)</span>
+                    <span>+62 822-1133-4545</span>
                   </a>
                 </div>
 
