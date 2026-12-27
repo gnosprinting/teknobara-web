@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Teknobara | App badge"><title>Teknobara | App badge</title>
+<defs><linearGradient id="badge" gradientUnits="userSpaceOnUse" x1="0" y1="1000" x2="1000" y2="0"><stop offset="0" stop-color="#255DDD"/><stop offset="0.5" stop-color="#318BED"/><stop offset="1" stop-color="#48BDF7"/></linearGradient></defs>
+<path id="Badge" fill="url(#badge)" d="M220 0 H780 C901.5026449627746 0 1000 98.49735503722542 1000 220 V780 C1000 901.5026449627746 901.5026449627746 1000 780 1000 H220 C98.49735503722542 1000 0 901.5026449627746 0 780 V220 C0 98.49735503722542 98.49735503722542 0 220 0 Z"/><g id="b-flame-white" transform="translate(301.41844 220) scale(1.98582)">
+<path id="b-Flame" fill="#FFFFFF" d="M94 0 C131 28 129 65 106 95 L65 149 C58 158.22 55 169 55 186 C55 210.85 75.15 231 100 231 C124.85 231 145 210.85 145 186 C145 164.7 130.2 146.94 110.2 142.15 L143 94.7 C176.71 110.75 200 145.07 200 185 C200 238.57 155.23 282 100 282 C44.77 282 0 238.57 0 185 C0 161 5 144 15 128 C4.9 90 16 76 36 51 L50 84 C75.5 50 94 33.5 94 0Z"/>
+</g>
+</svg>

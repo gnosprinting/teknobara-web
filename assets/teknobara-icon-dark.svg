@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 282" width="200" height="282" role="img" aria-label="Teknobara | b-Flame invers"><title>Teknobara | b-Flame invers</title>
+<defs><linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="15" y1="241" x2="119" y2="12"><stop offset="0" stop-color="#379FE0"/><stop offset="0.26" stop-color="#3FB1EF"/><stop offset="0.5" stop-color="#48BDF7"/><stop offset="0.74" stop-color="#58C6FA"/><stop offset="0.91" stop-color="#56C4F9"/><stop offset="1" stop-color="#48BDF7"/></linearGradient>
+<linearGradient id="bowl" gradientUnits="userSpaceOnUse" x1="157" y1="203" x2="123" y2="112"><stop offset="0" stop-color="#319AE4"/><stop offset="0.28" stop-color="#3DAAF0"/><stop offset="0.65" stop-color="#58C7F9"/><stop offset="1" stop-color="#86DDFF"/></linearGradient>
+<linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="16" y1="129" x2="40" y2="49"><stop offset="0" stop-color="#3294DA"/><stop offset="0.55" stop-color="#4BB8F6"/><stop offset="1" stop-color="#7BD9FF"/></linearGradient>
+<linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="44" y1="70" x2="20" y2="121"><stop offset="0" stop-color="#38AEF2"/><stop offset="0.68" stop-color="#2D94DF"/><stop offset="1" stop-color="#2686D4"/></linearGradient>
+<linearGradient id="porcelain" gradientUnits="userSpaceOnUse" x1="91" y1="243" x2="181" y2="174"><stop offset="0" stop-color="#96D6FC"/><stop offset="0.26" stop-color="#BCE7FF"/><stop offset="0.5" stop-color="#DEF3FF"/><stop offset="0.77" stop-color="#F6FCFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="42" y1="197" x2="144" y2="280"><stop offset="0" stop-color="#47AFF0"/><stop offset="0.24" stop-color="#69C1F8"/><stop offset="0.5" stop-color="#9FDBFF"/><stop offset="0.76" stop-color="#D4F0FF"/><stop offset="1" stop-color="#F5FCFF"/></linearGradient></defs>
+<g id="b-flame">
+<path id="Ember" fill="url(#tip)" d="M15 128 C4.9 90 16 76 36 51 L51.5 88Z"/>
+<path id="Crease" fill="url(#fold)" d="M15 128 C19 103 30 91 44 70 L51.5 88Z"/>
+<path id="Flame" fill="url(#sweep)" d="M94 0 C131 28 129 65 106 95 L65 149 C58 158.22 55 169 55 186 C55 210.85 75.15 231 100 231 C124.85 231 145 210.85 145 186 C145 164.7 130.2 146.94 110.2 142.15 L143 94.7 C176.71 110.75 200 145.07 200 185 C200 238.57 155.23 282 100 282 C44.77 282 0 238.57 0 185 C0 161 5 144 15 128 C25 112 38 100 50 84 C75.5 50 94 33.5 94 0Z"/>
+<path id="Ribbon" fill="url(#stem)" d="M94 0 C131 28 129 65 106 95 L65 149 C58 158.22 55 169 55 186 C55 189.976 55.51584 193.83168 56.48424 197.50376 C37 222 28 242 38.85178 261.75792 C15.21683 244.01615 0 216.23131 0 185 C0 161 5 144 15 128 C25 112 38 100 50 84 C75.5 50 94 33.5 94 0Z"/>
+<path id="Sweep" fill="url(#sweep)" d="M65 149 C36 187.195 17 220 38.85178 261.75792 C 55.75706,274.448 76.96909,282.0 100.0,282.0 C 129.8242,282.0 156.59826,269.33581 174.9196,249.24941 C 150.0,264.0 118.0,243.0 83.13374,227.73166 C 66.63864,221.05728 55.0,204.886 55.0,186.0 C 55.0,169.0 58.0,158.22 65.0,149.0Z"/>
+<path id="Loop" fill="url(#porcelain)" d="M143 94.7 C185 122 177 165 140.59988 205.4294 C 133.34752,220.55424 117.892,231.0 100.0,231.0 C 94.036,231.0 88.34272,229.83936 83.13374,227.73166 C123 255 159 262 174.9196 249.24941 C 190.52667,232.13878 200.0,209.6422 200.0,185.0 C 200.0,145.07 176.71,110.75 143.0,94.7Z"/>
+<path id="Inside" fill="url(#bowl)" d="M143 94.7 C185 122 177 165 140.59988 205.4294 C143.42024 199.54752 145 192.958 145 186 C145 164.7 130.2 146.94 110.2 142.15Z"/>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/teknoba1/public_html/tekno/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f index.php $DEPLOYPATH
+    - /bin/rm -rf ${DEPLOYPATH}assets
+    - /bin/cp -R assets $DEPLOYPATH

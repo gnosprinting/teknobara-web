@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 282" width="200" height="282" role="img" aria-label="Teknobara | b-Flame"><title>Teknobara | b-Flame</title>
+<defs><linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="12" y1="216" x2="148" y2="57"><stop offset="0" stop-color="#255DDD"/><stop offset="0.53" stop-color="#318BED"/><stop offset="1" stop-color="#48BDF7"/></linearGradient>
+<linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="123" y1="241" x2="196" y2="168"><stop offset="0" stop-color="#255DDD"/><stop offset="0.5" stop-color="#318BED"/><stop offset="1" stop-color="#48BDF7"/></linearGradient>
+<linearGradient id="petal" gradientUnits="userSpaceOnUse" x1="163" y1="183" x2="113" y2="133"><stop offset="0" stop-color="#255DDD"/><stop offset="0.5" stop-color="#318BED"/><stop offset="1" stop-color="#48BDF7"/></linearGradient>
+<linearGradient id="foot" gradientUnits="userSpaceOnUse" x1="64" y1="222" x2="139" y2="297"><stop offset="0" stop-color="#255DDD"/><stop offset="0.5" stop-color="#318BED"/><stop offset="1" stop-color="#48BDF7"/></linearGradient>
+<linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="21" y1="126" x2="44" y2="56"><stop offset="0" stop-color="#255DDD"/><stop offset="0.54" stop-color="#318BED"/><stop offset="1" stop-color="#48BDF7"/></linearGradient>
+<linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="34" y1="249" x2="51" y2="200"><stop offset="0" stop-color="#318BED"/><stop offset="1" stop-color="#255DDD"/></linearGradient>
+<linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="99" y1="234" x2="177" y2="246"><stop offset="0" stop-color="#255DDD"/><stop offset="0.58" stop-color="#255DDD"/><stop offset="1" stop-color="#318BED"/></linearGradient></defs>
+<g id="b-flame">
+<path id="Ember" fill="url(#tip)" d="M15 128 C4.9 90 16 76 36 51 L51.5 88Z"/>
+<path id="Crease" fill="#255DDD" d="M15 128 C19 103 30 91 44 70 L51.5 88Z"/>
+<path id="Flame" fill="url(#stem)" d="M94 0 C131 28 129 65 106 95 L65 149 C58 158.22 55 169 55 186 C55 210.85 75.15 231 100 231 C124.85 231 145 210.85 145 186 C145 164.7 130.2 146.94 110.2 142.15 L143 94.7 C176.71 110.75 200 145.07 200 185 C200 238.57 155.23 282 100 282 C44.77 282 0 238.57 0 185 C0 161 5 144 15 128 C25 112 38 100 50 84 C75.5 50 94 33.5 94 0Z"/>
+<path id="Inside" fill="url(#petal)" d="M143 94.7 C185 122 177 165 140.59988 205.4294 C143.42024 199.54752 145 192.958 145 186 C145 164.7 130.2 146.94 110.2 142.15Z"/>
+<path id="Loop" fill="url(#glow)" d="M143 94.7 C185 122 177 165 140.59988 205.4294 C 133.34752,220.55424 117.892,231.0 100.0,231.0 C 94.036,231.0 88.34272,229.83936 83.13374,227.73166 C123 255 159 262 174.9196 249.24941 C 190.52667,232.13878 200.0,209.6422 200.0,185.0 C 200.0,145.07 176.71,110.75 143.0,94.7Z"/>
+<path id="Heel" fill="url(#fold)" d="M25.90023 250.13724 C14 213 43 177.976 65 149 C58 158.22 55 169 55 186 C55 189.976 55.51584 193.83168 56.48424 197.50376 C37 222 28 242 38.85178 261.75792 C34.18966 258.25825 29.85508 254.36782 25.90023 250.13724Z"/>
+<path id="Sweep" fill="url(#foot)" d="M65 149 C36 187.195 17 220 38.85178 261.75792 C 55.75706,274.448 76.96909,282.0 100.0,282.0 C 129.8242,282.0 156.59826,269.33581 174.9196,249.24941 C 150.0,264.0 118.0,243.0 83.13374,227.73166 C 66.63864,221.05728 55.0,204.886 55.0,186.0 C 55.0,169.0 58.0,158.22 65.0,149.0Z"/>
+<path id="Turn" fill="url(#turn)" d="M83.13374 227.73166 C118 243 150 264 174.9196 249.24941 C162 259 124 269 83.13374 227.73166Z"/>
+</g>
+</svg>
