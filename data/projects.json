@@ -1,0 +1,38 @@
+[
+  {
+    "title": "LLDIKTI XI Wilayah Kalimantan",
+    "badge": "Sistem Informasi · Web App",
+    "desc": "Sistem Informasi Angka Kredit Online (SINGKRON) untuk layanan pengajuan dan verifikasi jabatan akademik dosen wilayah Kalimantan.",
+    "img": "assets/projects/singkron.jpg",
+    "service": "Application",
+    "cta": "Konsultasi Sistem Informasi",
+    "url": ""
+  },
+  {
+    "title": "DISKOMINFO Kota Banjarbaru",
+    "badge": "Web Portal & Dedicated Server",
+    "desc": "Pengembangan portal website resmi dan pengelolaan Dedicated Server untuk layanan informasi publik DISKOMINFO Kota Banjarbaru.",
+    "img": "assets/projects/diskominfo.jpg",
+    "service": "Server & Hosting",
+    "cta": "Tanya Infrastruktur & Web",
+    "url": ""
+  },
+  {
+    "title": "PDAM Intan Banjar",
+    "badge": "Website & Aplikasi Android",
+    "desc": "Website informasi layanan pelanggan dan aplikasi mobile Android untuk mendukung akses layanan air bersih PDAM Intan Banjar.",
+    "img": "assets/projects/webpdam.jpg",
+    "service": "Application",
+    "cta": "Diskusikan Aplikasi Mobile",
+    "url": ""
+  },
+  {
+    "title": "Bagian EKOBANG Banjarbaru",
+    "badge": "Portal Pemerintahan",
+    "desc": "Portal website Bagian Ekonomi dan Pembangunan Pemerintah Kota Banjarbaru untuk transparansi data dan informasi pembangunan daerah.",
+    "img": "assets/projects/ekobang.jpg",
+    "service": "Web Design",
+    "cta": "Bangun Portal Instansi",
+    "url": ""
+  }
+]

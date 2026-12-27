@@ -1,3 +1,83 @@
+<?php
+$defaultProjects = [
+    [
+        'title' => 'LLDIKTI XI Wilayah Kalimantan',
+        'badge' => 'Sistem Informasi · Web App',
+        'desc' => 'Sistem Informasi Angka Kredit Online (SINGKRON) untuk layanan pengajuan dan verifikasi jabatan akademik dosen wilayah Kalimantan.',
+        'img' => 'assets/projects/singkron.jpg',
+        'service' => 'Application',
+        'cta' => 'Konsultasi Sistem Informasi',
+        'url' => '',
+        'isProduct' => false,
+    ],
+    [
+        'title' => 'DISKOMINFO Kota Banjarbaru',
+        'badge' => 'Web Portal & Dedicated Server',
+        'desc' => 'Pengembangan portal website resmi dan pengelolaan Dedicated Server untuk layanan informasi publik DISKOMINFO Kota Banjarbaru.',
+        'img' => 'assets/projects/diskominfo.jpg',
+        'service' => 'Server & Hosting',
+        'cta' => 'Tanya Infrastruktur & Web',
+        'url' => '',
+        'isProduct' => false,
+    ],
+    [
+        'title' => 'PDAM Intan Banjar',
+        'badge' => 'Website & Aplikasi Android',
+        'desc' => 'Website informasi layanan pelanggan dan aplikasi mobile Android untuk mendukung akses layanan air bersih PDAM Intan Banjar.',
+        'img' => 'assets/projects/webpdam.jpg',
+        'service' => 'Application',
+        'cta' => 'Diskusikan Aplikasi Mobile',
+        'url' => '',
+        'isProduct' => false,
+    ],
+    [
+        'title' => 'Bagian EKOBANG Banjarbaru',
+        'badge' => 'Portal Pemerintahan',
+        'desc' => 'Portal website Bagian Ekonomi dan Pembangunan Pemerintah Kota Banjarbaru untuk transparansi data dan informasi pembangunan daerah.',
+        'img' => 'assets/projects/ekobang.jpg',
+        'service' => 'Web Design',
+        'cta' => 'Bangun Portal Instansi',
+        'url' => '',
+        'isProduct' => false,
+    ],
+];
+
+$projectsFile = __DIR__ . '/data/projects.json';
+$projectsData = $defaultProjects;
+if (is_file($projectsFile)) {
+    $decoded = json_decode((string) file_get_contents($projectsFile), true);
+    if (is_array($decoded) && count($decoded) > 0) {
+        $normalized = [];
+        foreach ($decoded as $item) {
+            if (!is_array($item) || empty($item['title']) || empty($item['img'])) {
+                continue;
+            }
+            $normalized[] = [
+                'title' => (string) $item['title'],
+                'badge' => (string) ($item['badge'] ?? 'Portofolio Klien'),
+                'desc' => (string) ($item['desc'] ?? ''),
+                'img' => (string) $item['img'],
+                'service' => (string) ($item['service'] ?? 'Application'),
+                'cta' => (string) ($item['cta'] ?? 'Konsultasi Proyek Serupa'),
+                'url' => (string) ($item['url'] ?? ''),
+                'isProduct' => !empty($item['isProduct']),
+            ];
+        }
+        if (count($normalized) > 0) {
+            $projectsData = $normalized;
+        }
+    }
+}
+
+$projectsJson = json_encode($projectsData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+$projectCount = count($projectsData);
+$firstProject = $projectsData[0];
+$prevProject = $projectsData[$projectCount - 1];
+$nextProject = $projectsData[$projectCount > 1 ? 1 : 0];
+$esc = static function (string $value): string {
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+};
+?>
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
@@ -1029,17 +1109,22 @@
 
     .carousel-triad {
       display: grid;
-      grid-template-columns: 185px minmax(260px, 310px) 185px;
+      grid-template-columns: minmax(150px, 210px) minmax(320px, 460px) minmax(150px, 210px);
       justify-content: center;
       align-items: center;
-      gap: clamp(18px, 3.5vw, 56px);
-      min-height: 310px;
+      gap: clamp(16px, 2.8vw, 36px);
+      min-height: 295px;
+    }
+
+    .carousel-triad.is-single {
+      grid-template-columns: minmax(300px, 500px);
     }
 
     .proj-slot {
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
       background: none;
       border: none;
       padding: 0;
@@ -1048,30 +1133,31 @@
     }
 
     .proj-slot-side {
-      opacity: 0.42;
+      opacity: 0.48;
     }
 
     .proj-slot-side:hover {
-      opacity: 0.85;
+      opacity: 0.9;
       transform: translateY(-4px);
     }
 
-    .proj-circle {
+    .proj-card {
       position: relative;
-      border-radius: 50%;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
       overflow: hidden;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s var(--ease-studio);
     }
 
-    .proj-slot-side .proj-circle {
-      width: 158px;
-      height: 158px;
-      filter: grayscale(45%) contrast(1.04);
+    .proj-slot-side .proj-card {
+      border-radius: 6px;
+      filter: grayscale(40%) contrast(1.03);
     }
 
-    .proj-slot-side:hover .proj-circle {
+    .proj-slot-side:hover .proj-card {
       filter: grayscale(0%);
       border-color: rgba(37, 93, 221, 0.55);
     }
@@ -1080,34 +1166,32 @@
       cursor: default;
     }
 
-    .proj-slot-center .proj-circle {
-      width: clamp(230px, 23vw, 286px);
-      height: clamp(230px, 23vw, 286px);
+    .proj-slot-center .proj-card {
       border: 2px solid rgba(37, 93, 221, 0.45);
-      box-shadow: var(--circle-shadow);
+      box-shadow: var(--card-shadow);
     }
 
-    .proj-circle img {
+    .proj-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center top;
       transition: transform 0.55s var(--ease-studio);
     }
 
-    .proj-slot-center:hover .proj-circle img {
-      transform: scale(1.04);
+    .proj-slot-center:hover .proj-card img {
+      transform: scale(1.035);
     }
 
     .proj-side-name {
-      margin-top: 14px;
+      margin-top: 12px;
       font-family: var(--font-display);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-secondary);
-      max-width: 168px;
+      max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1173,6 +1257,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
+      text-decoration: none;
       color: var(--cyan);
       display: inline-flex;
       align-items: center;
@@ -1183,6 +1268,33 @@
 
     .proj-cta-link:hover {
       color: var(--text-heading);
+    }
+
+    .proj-ext-link {
+      padding: 5px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .proj-ext-link:hover {
+      border-color: var(--cobalt);
+      color: var(--text-heading);
+      background: rgba(37, 93, 221, 0.08);
+    }
+
+    .proj-ext-link[hidden] {
+      display: none;
     }
 
     .carousel-dots {
@@ -1978,18 +2090,9 @@
       }
 
       .carousel-triad {
-        grid-template-columns: 135px minmax(220px, 260px) 135px;
-        gap: 20px;
-      }
-
-      .proj-slot-side .proj-circle {
-        width: 126px;
-        height: 126px;
-      }
-
-      .proj-slot-center .proj-circle {
-        width: 230px;
-        height: 230px;
+        grid-template-columns: 140px minmax(260px, 380px) 140px;
+        gap: 18px;
+        min-height: 245px;
       }
     }
 
@@ -2055,16 +2158,15 @@
 
       .carousel-triad {
         grid-template-columns: 1fr;
-        min-height: 230px;
+        min-height: 0;
       }
 
       .proj-slot-side {
         display: none;
       }
 
-      .proj-slot-center .proj-circle {
-        width: 210px;
-        height: 210px;
+      .proj-slot-center .proj-card {
+        max-width: 420px;
       }
 
       .about-top {
@@ -2378,7 +2480,7 @@
                 <p class="section-kicker" id="projCounter">01 / 04 · Portofolio Klien</p>
                 <h2 class="section-heading">Selected Projects</h2>
 
-                <div class="carousel-stage">
+                <div class="carousel-stage" id="carouselStage">
                   <button type="button" class="carousel-arrow" id="projPrev" aria-label="Proyek sebelumnya">
                     <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
                       <path d="M17 7H1.5M1.5 7L7.2 1.3M1.5 7L7.2 12.7" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
@@ -2387,23 +2489,23 @@
 
                   <div class="carousel-triad" id="carouselTriad">
                     <button type="button" class="proj-slot proj-slot-side" id="projLeftBtn" aria-label="Pilih proyek sebelumnya">
-                      <div class="proj-circle">
-                        <img id="projLeftImg" src="assets/projects/ekobang.jpg" alt="">
+                      <div class="proj-card">
+                        <img id="projLeftImg" src="<?= $esc($prevProject['img']) ?>" alt="<?= $esc($prevProject['title']) ?>" loading="lazy">
                       </div>
-                      <span class="proj-side-name" id="projLeftName">Bagian EKOBANG Banjarbaru</span>
+                      <span class="proj-side-name" id="projLeftName"><?= $esc($prevProject['title']) ?></span>
                     </button>
 
                     <div class="proj-slot proj-slot-center">
-                      <div class="proj-circle">
-                        <img id="projCenterImg" src="assets/projects/singkron.jpg" alt="LLDIKTI XI Wilayah Kalimantan">
+                      <div class="proj-card">
+                        <img id="projCenterImg" src="<?= $esc($firstProject['img']) ?>" alt="<?= $esc($firstProject['title']) ?>">
                       </div>
                     </div>
 
                     <button type="button" class="proj-slot proj-slot-side" id="projRightBtn" aria-label="Pilih proyek berikutnya">
-                      <div class="proj-circle">
-                        <img id="projRightImg" src="assets/projects/diskominfo.jpg" alt="">
+                      <div class="proj-card">
+                        <img id="projRightImg" src="<?= $esc($nextProject['img']) ?>" alt="<?= $esc($nextProject['title']) ?>" loading="lazy">
                       </div>
-                      <span class="proj-side-name" id="projRightName">DISKOMINFO Banjarbaru</span>
+                      <span class="proj-side-name" id="projRightName"><?= $esc($nextProject['title']) ?></span>
                     </button>
                   </div>
 
@@ -2415,16 +2517,29 @@
                 </div>
 
                 <div class="proj-center-meta">
-                  <span class="proj-badge" id="projBadge">Sistem Informasi · Web App</span>
-                  <h3 class="proj-title" id="projTitle">LLDIKTI XI Wilayah Kalimantan</h3>
-                  <p class="proj-desc" id="projDesc">Sistem Informasi Angka Kredit Online (SINGKRON) untuk layanan administrasi dosen di wilayah Kalimantan.</p>
+                  <span class="proj-badge" id="projBadge"><?= $esc($firstProject['badge']) ?></span>
+                  <h3 class="proj-title" id="projTitle"><?= $esc($firstProject['title']) ?></h3>
+                  <p class="proj-desc" id="projDesc"><?= $esc($firstProject['desc']) ?></p>
                   <div class="proj-action-row" id="projActionRow">
                     <button type="button" class="proj-cta-link" id="projCtaBtn">
-                      <span>Konsultasi Sistem Serupa</span>
+                      <span><?= $esc($firstProject['cta']) ?></span>
                       <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
                         <path d="M1 6H14.5M14.5 6L9.5 1M14.5 6L9.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
                       </svg>
                     </button>
+                    <a
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-ext-link"
+                      id="projExtLink"
+                      hidden
+                    >
+                      <span>Lihat Website</span>
+                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M3 9L9 3M9 3H4.2M9 3V7.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+                      </svg>
+                    </a>
                   </div>
                 </div>
 
@@ -2976,48 +3091,17 @@
       });
 
       /* ============================================================
-         SLIDE 02: 4-Project Client Circular Spotlight Carousel
+         SLIDE 02: Dynamic Rectangular Project Carousel (data/projects.json)
          ============================================================ */
-      const projects = [
-        {
-          title: 'LLDIKTI XI Wilayah Kalimantan',
-          badge: 'Sistem Informasi · Web App',
-          desc: 'Sistem Informasi Angka Kredit Online (SINGKRON) untuk layanan pengajuan dan verifikasi jabatan akademik dosen wilayah Kalimantan.',
-          img: 'assets/projects/singkron.jpg',
-          service: 'Application',
-          cta: 'Konsultasi Sistem Informasi',
-          isProduct: false
-        },
-        {
-          title: 'DISKOMINFO Kota Banjarbaru',
-          badge: 'Web Portal & Dedicated Server',
-          desc: 'Pengembangan portal website resmi dan pengelolaan Dedicated Server untuk layanan informasi publik DISKOMINFO Kota Banjarbaru.',
-          img: 'assets/projects/diskominfo.jpg',
-          service: 'Server & Hosting',
-          cta: 'Tanya Infrastruktur & Web',
-          isProduct: false
-        },
-        {
-          title: 'PDAM Intan Banjar',
-          badge: 'Website & Aplikasi Android',
-          desc: 'Website informasi layanan pelanggan dan aplikasi mobile Android untuk mendukung akses layanan air bersih PDAM Intan Banjar.',
-          img: 'assets/projects/webpdam.jpg',
-          service: 'Application',
-          cta: 'Diskusikan Aplikasi Mobile',
-          isProduct: false
-        },
-        {
-          title: 'Bagian EKOBANG Banjarbaru',
-          badge: 'Portal Pemerintahan',
-          desc: 'Portal website Bagian Ekonomi dan Pembangunan Pemerintah Kota Banjarbaru untuk transparansi data dan informasi pembangunan daerah.',
-          img: 'assets/projects/ekobang.jpg',
-          service: 'Web Design',
-          cta: 'Bangun Portal Instansi',
-          isProduct: false
-        }
-      ];
+      const projects = <?= $projectsJson ?>;
 
       let projIndex = 0;
+      const carouselStage = document.getElementById('carouselStage');
+      const carouselTriad = document.getElementById('carouselTriad');
+      const projPrevBtn = document.getElementById('projPrev');
+      const projNextBtn = document.getElementById('projNext');
+      const projLeftBtn = document.getElementById('projLeftBtn');
+      const projRightBtn = document.getElementById('projRightBtn');
       const projCounter = document.getElementById('projCounter');
       const projLeftImg = document.getElementById('projLeftImg');
       const projLeftName = document.getElementById('projLeftName');
@@ -3028,10 +3112,20 @@
       const projTitle = document.getElementById('projTitle');
       const projDesc = document.getElementById('projDesc');
       const projCtaBtn = document.getElementById('projCtaBtn');
+      const projExtLink = document.getElementById('projExtLink');
       const carouselDots = document.getElementById('carouselDots');
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
 
       function renderCarouselDots() {
         carouselDots.innerHTML = '';
+        if (projects.length <= 1) {
+          carouselDots.hidden = true;
+          return;
+        }
+        carouselDots.hidden = false;
         projects.forEach((item, i) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -3047,11 +3141,20 @@
 
       function renderProject() {
         const len = projects.length;
+        if (len === 0) return;
+
+        const isSingle = len === 1;
+        carouselTriad.classList.toggle('is-single', isSingle);
+        projPrevBtn.style.visibility = isSingle ? 'hidden' : 'visible';
+        projNextBtn.style.visibility = isSingle ? 'hidden' : 'visible';
+        projLeftBtn.hidden = isSingle;
+        projRightBtn.hidden = isSingle;
+
         const left = projects[(projIndex - 1 + len) % len];
         const center = projects[projIndex];
         const right = projects[(projIndex + 1) % len];
 
-        projCounter.textContent = `0${projIndex + 1} / 0${len} · ${center.isProduct ? 'Produk In-House' : 'Portofolio Klien'}`;
+        projCounter.textContent = `${pad2(projIndex + 1)} / ${pad2(len)} · ${center.isProduct ? 'Produk In-House' : 'Portofolio Klien'}`;
         projLeftImg.src = left.img;
         projLeftImg.alt = left.title;
         projLeftName.textContent = left.title;
@@ -3063,11 +3166,20 @@
         projRightImg.alt = right.title;
         projRightName.textContent = right.title;
 
-        projBadge.textContent = center.badge;
-        projBadge.classList.toggle('is-product', center.isProduct);
+        projBadge.textContent = center.badge || 'Portofolio Klien';
+        projBadge.classList.toggle('is-product', Boolean(center.isProduct));
         projTitle.textContent = center.title;
-        projDesc.textContent = center.desc;
-        projCtaBtn.querySelector('span').textContent = center.cta;
+        projDesc.textContent = center.desc || '';
+        projCtaBtn.querySelector('span').textContent = center.cta || 'Konsultasi Proyek Serupa';
+
+        const url = typeof center.url === 'string' ? center.url.trim() : '';
+        if (url && /^https?:\/\//i.test(url)) {
+          projExtLink.href = url;
+          projExtLink.hidden = false;
+        } else {
+          projExtLink.removeAttribute('href');
+          projExtLink.hidden = true;
+        }
 
         Array.from(carouselDots.children).forEach((dot, i) => {
           dot.classList.toggle('is-active', i === projIndex);
@@ -3075,17 +3187,32 @@
       }
 
       function stepProject(delta) {
+        if (projects.length <= 1) return;
         projIndex = (projIndex + delta + projects.length) % projects.length;
         renderProject();
       }
 
-      document.getElementById('projPrev').addEventListener('click', () => stepProject(-1));
-      document.getElementById('projNext').addEventListener('click', () => stepProject(1));
-      document.getElementById('projLeftBtn').addEventListener('click', () => stepProject(-1));
-      document.getElementById('projRightBtn').addEventListener('click', () => stepProject(1));
+      projPrevBtn.addEventListener('click', () => stepProject(-1));
+      projNextBtn.addEventListener('click', () => stepProject(1));
+      projLeftBtn.addEventListener('click', () => stepProject(-1));
+      projRightBtn.addEventListener('click', () => stepProject(1));
+
+      // Touch swipe support on mobile for project carousel
+      let touchStartX = null;
+      carouselStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      carouselStage.addEventListener('touchend', (e) => {
+        if (touchStartX === null || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 42) {
+          stepProject(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
 
       projCtaBtn.addEventListener('click', () => {
-        const svc = projects[projIndex].service;
+        const svc = (projects[projIndex] && projects[projIndex].service) || 'Application';
         preselectService(svc);
         goToSlide(5);
       });

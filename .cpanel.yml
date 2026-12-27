@@ -4,5 +4,6 @@ deployment:
     - export DEPLOYPATH=/home/teknoba1/public_html/tekno/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -f index.php $DEPLOYPATH
-    - /bin/rm -rf ${DEPLOYPATH}assets
+    - /bin/rm -rf ${DEPLOYPATH}assets ${DEPLOYPATH}data
     - /bin/cp -R assets $DEPLOYPATH
+    - /bin/cp -R data $DEPLOYPATH
